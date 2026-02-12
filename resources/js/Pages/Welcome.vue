@@ -8,8 +8,18 @@ defineProps({
         type: Array,
         required: true,
     },
+    posts: {
+        type: Array,
+        default: () => [],
+    }
 });
 
+// Função para formatar datas (Padrão BR)
+const formatDate = (dateString) => {
+    if (!dateString) return '';
+    const date = new Date(dateString);
+    return new Intl.DateTimeFormat('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' }).format(date);
+};
 
 const icons = [
     // 0: Mandacaru (Cacto)
@@ -39,7 +49,7 @@ const icons = [
                     :href="route('dashboard')"
                     class="text-sm font-medium hover:text-indigo-500 transition"
                 >
-                    Dashboard
+                    Painel
                 </Link>
                 <template v-else>
                     <Link
@@ -104,8 +114,8 @@ const icons = [
                          }"
                     ></div>
 
-                    <div class="absolute inset-0 flex items-center justify-center opacity-[0.08] mix-blend-overlay pointer-events-none transition-transform duration-700 group-hover:scale-110 group-hover:rotate-12">
-                         <div v-html="icons[index % icons.length]" class="w-[150%] h-[150%] text-white transform -rotate-12 stroke-[0.5]"></div>
+                    <div class="absolute inset-0 flex items-center justify-center opacity-[0.15] mix-blend-overlay pointer-events-none transition-transform duration-700 group-hover:scale-110 group-hover:rotate-12">
+                         <div v-html="icons[index % icons.length]" class="w-[150%] h-[150%] text-white transform -rotate-12 stroke-1"></div>
                     </div>
 
                     <div class="absolute inset-0 bg-repeat opacity-[0.05] mix-blend-overlay pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg viewBox=%270 0 256 256%27 xmlns=%27http://www.w3.org/2000/svg%27%3E%3Cfilter id=%27noiseFilter%27%3E%3CfeTurbulence type=%27fractalNoise%27 baseFrequency=%276.29%27 numOctaves=%273%27 stitchTiles=%27stitch%27/%3E%3C/filter%3E%3Crect width=%27100%25%27 height=%27100%25%27 filter=%27url(%23noiseFilter)%27/%3E%3C/svg%3E');"></div>
@@ -148,11 +158,42 @@ const icons = [
                         </div>
                     </div>
                 </a>
-
             </div>
 
             <div v-else class="text-center py-20 border border-dashed border-slate-700 rounded-3xl bg-slate-800/30">
                 <p class="text-slate-400 font-medium">Nenhum projeto em destaque no momento.</p>
+            </div>
+
+
+            <div v-if="posts && posts.length > 0" class="mt-32">
+                <div class="flex items-center justify-between mb-10 border-b border-slate-800 pb-4">
+                    <h2 class="text-2xl font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                        <span class="w-2 h-8 bg-pink-500 rounded-full shadow-[0_0_15px_rgba(236,72,153,0.5)]"></span>
+                        Últimas Publicações
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-10">
+                    <div v-for="post in posts" :key="post.id" class="group flex flex-col items-start cursor-pointer">
+                        <div class="h-1 w-12 bg-slate-700 group-hover:bg-indigo-500 transition-colors duration-300 mb-5 rounded-full"></div>
+                        
+                        <span class="text-xs font-mono text-indigo-400 mb-3 uppercase tracking-wider">
+                            {{ formatDate(post.published_at) }}
+                        </span>
+
+                        <h3 class="text-xl font-bold text-slate-900 dark:text-slate-100 group-hover:text-indigo-400 transition-colors mb-3 leading-tight">
+                            {{ post.title }}
+                        </h3>
+
+                        <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed line-clamp-3 mb-5">
+                            {{ post.content }}
+                        </p>
+
+                        <span class="text-sm font-bold text-indigo-500 hover:text-indigo-400 transition mt-auto flex items-center gap-1">
+                            Ler artigo <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                        </span>
+                    </div>
+                </div>
             </div>
 
         </main>
