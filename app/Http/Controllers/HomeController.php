@@ -11,16 +11,24 @@ class HomeController extends Controller
 {
     public function index()
     {
-        // CURADORIA AUTOMÁTICA DE PROJETOS:
-        // 1. Filtra projetos que têm descrição válida (evita projetos vazios)
-        // 2. Remove o repositório de perfil (niltongms e o projeto newt) para não poluir o grid
-        // 3. Ordena por: Destaque Manual > Estrelas > Mais Recentes
-        // 4. Limita a 6 projetos para o Bento Grid perfeito
+        // CURADORIA TÉCNICA DE PROJETOS:
+        // 1. Filtra projetos com descrições válidas.
+        // 2. Remove repositórios de perfil ou do próprio site (niltongms, newt).
+        // 3. Limpa ruídos de atividades acadêmicas (atvd, atividade, exercício).
+        // 4. Prioriza destaques manuais (featured) e popularidade (stars).
 
         $projects = Project::whereNotNull('description')
             ->where('description', '!=', 'Sem descrição definida.')
             ->where('title', '!=', 'niltongms')
             ->where('title', '!=', 'newt')
+            // Filtro Anti-Ruído 
+            ->where(function ($query) {
+                $query->where('title', 'not like', '%atvd%')
+                    ->where('title', 'not like', '%atividade%')
+                    ->where('description', 'not like', '%atvd%')
+                    ->where('description', 'not like', '%atividade%')
+                    ->where('description', 'not like', '%exercício%');
+            })
             ->orderByDesc('featured')
             ->orderByDesc('stars')
             ->orderByDesc('updated_at')
