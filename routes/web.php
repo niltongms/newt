@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\PostController;
+use App\Http\Controllers\PublicPostController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -24,6 +25,10 @@ Route::middleware('auth')->group(function () {
 
     // Blog Admin 
     Route::resource('posts', PostController::class);
+
+    // Post
+
+    Route::get('/artigo/{post:slug}', [PublicPostController::class, 'show'])->name('blog.show');
 });
 
 require __DIR__ . '/auth.php';
