@@ -22,3 +22,21 @@
 Homestead.json
 Homestead.yaml
 Thumbs.db
+
+# --- ARQUIVOS PESSOAIS (Segurança Máxima) ---
+niltongms@gmail*
+Elenilton Gomes*
+
+# --- LARAVEL STORAGE (Arquivos Temporários) ---
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/testing/*
+/storage/framework/views/*
+/storage/logs/*
+
+# Manter os arquivos .gitignore dentro das pastas
+!/storage/framework/cache/.gitignore
+!/storage/framework/sessions/.gitignore
+!/storage/framework/testing/.gitignore
+!/storage/framework/views/.gitignore
+!/storage/logs/.gitignore
