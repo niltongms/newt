@@ -78,7 +78,7 @@ const icons = [
 </script>
 
 <template>
-    <Head title="Newt - Portfólio & Blog" />
+    <Head title="Portfólio & Blog" />
 
     <div class="min-h-screen bg-gray-50 text-black/50 dark:bg-slate-900 dark:text-white/50 selection:bg-indigo-500 selection:text-white overflow-x-hidden">
         
